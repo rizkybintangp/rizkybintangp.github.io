@@ -1,5 +1,5 @@
 baseURL = "https://rizkybintangp.github.io/"
-languageCode = "id"
+locale = "id"
 title = "Rizky Bintang | Civil Engineer"
 enableRobotsTXT = true
 

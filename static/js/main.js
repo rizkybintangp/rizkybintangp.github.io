@@ -46,139 +46,27 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
   syncLang();
 
-  /* 2. Live Architectural Topographic & CAD Node Canvas */
-  const initMotionCanvas = () => {
-    const canvas = document.getElementById("motionCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let w = 0, h = 0, dpr = 1;
-    let rafId = null;
-    let t = 0;
-    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
-    let nodes = [];
-
-    const buildNodes = () => {
-      const count = w < 760 ? 14 : 26;
-      nodes = Array.from({ length: count }, (_, i) => ({
-        x: ((i * 197.3) % 100) / 100 * w,
-        y: ((i * 311.7) % 100) / 100 * h,
-        vx: (Math.sin(i * 4.1) * 0.18),
-        vy: (Math.cos(i * 2.7) * 0.14),
-        r: 1.5 + (i % 3) * 0.65,
-      }));
-    };
-
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildNodes();
-      if (reducedMotion) render(0);
-    };
-
-    const render = (time) => {
-      ctx.clearRect(0, 0, w, h);
-      const isDark = root.dataset.theme === "dark";
-      const lineRGB = isDark ? "148, 197, 255" : "28, 36, 48";
-      const scrollShift = (window.scrollY || 0) * 0.08;
-
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
-
-      /* Gelombang kontur topografi GIS */
-      const contours = w < 760 ? 5 : 7;
-      for (let c = 0; c < contours; c++) {
-        ctx.beginPath();
-        const baseY = (h / (contours + 1)) * (c + 1);
-        const amp = 22 + c * 6;
-        const freq = 0.0022 + c * 0.00025;
-        const speed = 0.00038 + c * 0.00007;
-
-        for (let x = -20; x <= w + 20; x += 24) {
-          const wave1 = Math.sin(x * freq + time * speed + c * 1.1) * amp;
-          const wave2 = Math.cos(x * freq * 1.7 - time * speed * 0.7 + scrollShift * 0.02) * (amp * 0.45);
-          let y = baseY + wave1 + wave2;
-
-          const dx = x - pointer.x;
-          const dy = y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 180) {
-            const push = (1 - dist / 180) * 18;
-            y += dy > 0 ? push : -push;
-          }
-
-          if (x === -20) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-
-        ctx.strokeStyle = `rgba(${lineRGB}, ${isDark ? 0.075 : 0.052})`;
-        ctx.lineWidth = c % 2 === 0 ? 1.1 : 0.75;
-        ctx.stroke();
-      }
-
-      /* Jejaring titik koordinat arsitektural */
-      const maxDist = w < 760 ? 130 : 185;
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        if (!reducedMotion) {
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < -20) n.x = w + 20;
-          if (n.x > w + 20) n.x = -20;
-          if (n.y < -20) n.y = h + 20;
-          if (n.y > h + 20) n.y = -20;
-        }
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${lineRGB}, ${isDark ? 0.24 : 0.14})`;
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const d = Math.hypot(n.x - m.x, n.y - m.y);
-          if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * (isDark ? 0.12 : 0.075);
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(${lineRGB}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-      }
-    };
-
-    const loop = (now) => {
-      t = now;
-      render(t);
-      rafId = requestAnimationFrame(loop);
-    };
-
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    if (finePointer) {
-      window.addEventListener("pointermove", (e) => {
-        pointer.tx = e.clientX;
-        pointer.ty = e.clientY;
-      }, { passive: true });
+  /* 2. Light / Dark Mode Toggle */
+  const applyTheme = (mode) => {
+    const dark = mode === "dark";
+    if (dark) root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+    if (metaTheme) metaTheme.setAttribute("content", dark ? "#0e1116" : "#f2f3f5");
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label",
+        getLang() === "en" ? (dark ? "Switch to light mode" : "Switch to dark mode") : (dark ? "Ganti ke mode terang" : "Ganti ke mode gelap"));
     }
-
-    document.addEventListener("visibilitychange", () => {
-      if (reducedMotion) return;
-      if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      else if (!document.hidden && !rafId) { rafId = requestAnimationFrame(loop); }
-    });
-
-    if (!reducedMotion) rafId = requestAnimationFrame(loop);
   };
-  initMotionCanvas();
+  if (themeToggle) {
+    applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+    themeToggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("rb-theme", next); } catch (e) {}
+    });
+    document.addEventListener("langchange", () => applyTheme(root.dataset.theme === "dark" ? "dark" : "light"));
+  }
 
   /* 3. Navbar scroll state + Scroll Progress Bar + Timeline Fill */
   const timeline = document.querySelector("[data-timeline]");
@@ -271,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       links.forEach((_, id) => spy.observe(document.getElementById(id)));
 
-      ["home", "contact"].forEach((id) => {
+      ["home"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         new IntersectionObserver((entries) => {
@@ -441,15 +329,67 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* 13. Pop-up karya desain (iOS 26) + Lightbox pratinjau penuh */
-  const dm = document.getElementById("designModal");
-  if (dm && typeof dm.showModal === "function") {
-    const dmIcon = dm.querySelector(".dm-icon");
-    const dmTitle = dm.querySelector("#dmTitle");
-    const dmCat = dm.querySelector("#dmCat");
-    const dmClose = dm.querySelector(".dm-close");
-    const dmBody = dm.querySelector(".dm-body");
-    const gallery = dm.querySelector(".gallery");
+  /* 12b. Unified Works filter & Grid/List view toggle */
+  const worksGrid = document.getElementById("worksGrid");
+  const segBtns = document.querySelectorAll("[data-works-filter]");
+  const viewBtns = document.querySelectorAll("[data-works-view]");
+  if (worksGrid && segBtns.length) {
+    const cards = worksGrid.querySelectorAll(".u-card");
+    segBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.worksFilter || "all";
+        segBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        let firstVisible = true;
+        cards.forEach((card) => {
+          const match = target === "all" || card.dataset.kind === target;
+          card.classList.toggle("is-filtered-out", !match);
+          card.classList.toggle("u-card-feature", match && firstVisible);
+          if (match) {
+            firstVisible = false;
+            card.classList.add("is-visible");
+          }
+        });
+      });
+    });
+  }
+  if (worksGrid && viewBtns.length) {
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.worksView || "grid";
+        viewBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        worksGrid.classList.toggle("is-list", mode === "list");
+      });
+    });
+  }
+
+  /* 13. Rich Work Modal + Fullscreen Lightbox */
+  const wm = document.getElementById("workModal");
+  if (wm && typeof wm.showModal === "function") {
+    const wmIdx = wm.querySelector("#wmIdx");
+    const wmCat = wm.querySelector("#wmCat");
+    const wmTitle = wm.querySelector("#wmTitle");
+    const wmSummary = wm.querySelector("#wmSummary");
+    const wmSpecs = wm.querySelector("#wmSpecs");
+    const wmMainMedia = wm.querySelector("#wmMainMedia");
+    const wmMainBtn = wm.querySelector("#wmMainBtn");
+    const wmMainImg = wm.querySelector("#wmMainImg");
+    const wmMainCaption = wm.querySelector("#wmMainCaption");
+    const wmGalleryWrap = wm.querySelector("#wmGalleryWrap");
+    const wmGallery = wm.querySelector("#wmGallery");
+    const wmDetails = wm.querySelector("#wmDetails");
+    const wmBody = wm.querySelector(".wm-body");
+    const wmFullPageLink = wm.querySelector("#wmFullPageLink");
+    const wmContactBtn = wm.querySelector(".wm-contact-btn");
+    const wmCloseBtns = wm.querySelectorAll(".wm-close");
+
     const lightbox = document.getElementById("dmLightbox");
     const lbImg = document.getElementById("lbImg");
     const lbCaption = document.getElementById("lbCaption");
@@ -457,18 +397,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const lbNext = lightbox ? lightbox.querySelector(".lb-next") : null;
     const lbClose = lightbox ? lightbox.querySelector(".lb-close") : null;
 
-    const ease = "cubic-bezier(.22, 1, .36, 1)";
     let closing = false;
     let currentImgs = [];
     let lbIndex = 0;
+    let activeCard = null;
 
     const showLightbox = (idx) => {
       if (!lightbox || !currentImgs.length) return;
       lbIndex = (idx + currentImgs.length) % currentImgs.length;
       const item = currentImgs[lbIndex];
       lbImg.src = item.src;
-      lbImg.alt = item.alt || dmTitle.textContent;
-      lbCaption.textContent = `${dmTitle.textContent} · ${lbIndex + 1} / ${currentImgs.length}`;
+      lbImg.alt = item.alt || wmTitle.textContent;
+      const cap = item.caption || `${wmTitle.textContent} #${lbIndex + 1}`;
+      lbCaption.textContent = `${cap} (${lbIndex + 1} / ${currentImgs.length})`;
       lightbox.hidden = false;
     };
 
@@ -476,106 +417,164 @@ document.addEventListener("DOMContentLoaded", () => {
       if (lightbox) lightbox.hidden = true;
     };
 
-    if (lbPrev) lbPrev.addEventListener("click", () => showLightbox(lbIndex - 1));
-    if (lbNext) lbNext.addEventListener("click", () => showLightbox(lbIndex + 1));
-    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", (e) => { e.stopPropagation(); showLightbox(lbIndex - 1); });
+    if (lbNext) lbNext.addEventListener("click", (e) => { e.stopPropagation(); showLightbox(lbIndex + 1); });
+    if (lbClose) lbClose.addEventListener("click", (e) => { e.stopPropagation(); closeLightbox(); });
     if (lightbox) {
-      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox || e.target.classList.contains("lb-stage")) closeLightbox();
+      });
+      let touchStartX = 0;
+      lightbox.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) showLightbox(dx > 0 ? lbIndex - 1 : lbIndex + 1);
+      }, { passive: true });
     }
 
-    const build = (card, seed) => {
-      gallery.textContent = "";
+    const populateModal = (card) => {
+      const en = getLang() === "en";
+      const title = (en ? card.dataset.titleEn : card.dataset.title) || card.dataset.title || "";
+      const cat = (en ? card.dataset.categoryEn : card.dataset.category) || card.dataset.category || "";
+      const summary = (en ? card.dataset.summaryEn : card.dataset.summary) || card.dataset.summary || "";
+      const role = (en ? card.dataset.roleEn : card.dataset.role) || card.dataset.role || "";
+      const year = card.dataset.year || "";
+      const tools = card.dataset.tools || "";
+      const url = card.dataset.url || "";
+
+      wmIdx.textContent = card.dataset.index || "";
+      wmCat.textContent = cat;
+      wmTitle.textContent = title;
+      wmSummary.textContent = summary;
+
+      /* Spec bar */
+      wmSpecs.textContent = "";
+      const specs = [
+        { k: en ? "Category" : "Kategori", v: cat },
+        { k: en ? "Role" : "Peran", v: role },
+        { k: en ? "Year / Items" : "Tahun / Jumlah", v: year },
+        { k: en ? "Tools & Focus" : "Tools & Fokus", v: tools },
+      ].filter((s) => s.v);
+
+      specs.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "wm-spec-item";
+        div.innerHTML = `<small>${s.k}</small><strong>${s.v}</strong>`;
+        wmSpecs.appendChild(div);
+      });
+      wmSpecs.hidden = specs.length === 0;
+
+      /* Images & Thumbnails */
+      wmGallery.textContent = "";
       currentImgs = [];
       const tpl = card.querySelector(".tpl-images");
       const srcs = tpl ? Array.from(tpl.content.querySelectorAll("img")) : [];
-      if (!srcs.length) {
-        gallery.innerHTML = '<p class="dm-empty">Karya untuk bagian ini akan segera ditambahkan.</p>';
-        return [];
+
+      if (srcs.length) {
+        currentImgs = srcs.map((node, i) => ({
+          src: node.getAttribute("src"),
+          alt: node.getAttribute("alt") || title,
+          caption: node.dataset.caption || `${en ? "Image" : "Gambar"} #${i + 1}`,
+        }));
+
+        wmMainImg.src = currentImgs[0].src;
+        wmMainImg.alt = currentImgs[0].alt;
+        wmMainCaption.textContent = currentImgs[0].caption;
+        wmMainMedia.hidden = false;
+
+        wmGalleryWrap.hidden = false;
+        currentImgs.forEach((item, i) => {
+          const fig = document.createElement("figure");
+          fig.className = "wm-thumb";
+          fig.innerHTML = `
+            <div class="wm-thumb-img-wrap"><img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async"></div>
+            <figcaption><strong>${en ? "Image" : "Gambar"} #${i + 1}</strong><span>${en ? "Zoom ↗" : "Perbesar ↗"}</span></figcaption>
+          `;
+          fig.addEventListener("click", () => showLightbox(i));
+          wmGallery.appendChild(fig);
+        });
+      } else {
+        wmMainMedia.hidden = true;
+        wmGalleryWrap.hidden = false;
+        const p = document.createElement("p");
+        p.className = "dm-empty";
+        p.textContent = en
+          ? "Visual gallery for this work will be added soon."
+          : "Galeri visual untuk karya ini akan segera ditambahkan.";
+        wmGallery.appendChild(p);
       }
-      return srcs.map((node, i) => {
-        const fig = document.createElement("figure");
-        fig.className = "thumb";
-        const img = node.cloneNode(true);
-        fig.appendChild(img);
-        fig.addEventListener("click", () => showLightbox(i));
-        gallery.appendChild(fig);
-        currentImgs.push(img);
-        return img;
-      });
+
+      /* Details */
+      wmDetails.textContent = "";
+      const detailTpl = card.querySelector(".tpl-details");
+      if (detailTpl && detailTpl.innerHTML.trim()) {
+        wmDetails.appendChild(detailTpl.content.cloneNode(true));
+        wmDetails.hidden = false;
+      } else {
+        wmDetails.hidden = true;
+      }
+
+      if (wmFullPageLink) {
+        if (card.dataset.kind === "engineering" && url) {
+          wmFullPageLink.href = url;
+          wmFullPageLink.hidden = false;
+        } else {
+          wmFullPageLink.removeAttribute("href");
+          wmFullPageLink.hidden = true;
+        }
+      }
     };
 
-    const openModal = (card, seed) => {
+    if (wmMainBtn) {
+      wmMainBtn.addEventListener("click", () => showLightbox(0));
+    }
+
+    const openModal = (card) => {
       closing = false;
+      activeCard = card;
       closeLightbox();
-      dmTitle.textContent = card.dataset.title || "";
-      dmCat.textContent = card.dataset.category || "";
-      const ic = card.querySelector(".tpl-icon");
-      dmIcon.innerHTML = ic ? ic.innerHTML : "";
-      const thumbs = build(card, seed);
-
+      populateModal(card);
       root.classList.add("modal-open");
-      dm.showModal();
-      dmBody.scrollTop = 0;
-      requestAnimationFrame(() => dm.classList.add("is-in"));
-
-      if (reducedMotion || !dm.animate) return;
-
-      const iconOnCard = card.querySelector(".art-icon");
-      const from = (iconOnCard || card).getBoundingClientRect();
-      const to = dmIcon.getBoundingClientRect();
-      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
-      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-      const sc = iconOnCard ? from.width / to.width : 1.4;
-
-      dmIcon.animate(
-        [
-          { transform: `translate(${dx}px, ${dy}px) scale(${sc})`, opacity: 0 },
-          { opacity: 1, offset: 0.25 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 820, easing: ease, fill: "backwards" }
-      );
-      [dmTitle, dmCat].forEach((el, i) =>
-        el.animate(
-          [{ opacity: 0, transform: "translateX(-22px)" }, { opacity: 1, transform: "none" }],
-          { duration: 650, delay: 260 + i * 70, easing: ease, fill: "backwards" }
-        )
-      );
-      dmClose.animate(
-        [{ opacity: 0, transform: "scale(.5) rotate(-90deg)" }, { opacity: 1, transform: "none" }],
-        { duration: 600, delay: 340, easing: ease, fill: "backwards" }
-      );
-      const cr = card.getBoundingClientRect();
-      const cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
-      thumbs.forEach((img, i) => {
-        const r = img.getBoundingClientRect();
-        const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-        img.animate(
-          [
-            { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(.3)`, filter: "blur(18px)" },
-            { opacity: 1, transform: "none", filter: "blur(0)" },
-          ],
-          { duration: 900, delay: 220 + i * 70, easing: ease, fill: "backwards" }
-        );
-      });
+      wm.showModal();
+      wmBody.scrollTop = 0;
+      requestAnimationFrame(() => wm.classList.add("is-in"));
     };
 
     const closeModal = () => {
       if (lightbox && !lightbox.hidden) { closeLightbox(); return; }
-      if (closing || !dm.open) return;
+      if (closing || !wm.open) return;
       closing = true;
-      dm.classList.remove("is-in");
-      setTimeout(() => dm.close(), reducedMotion ? 0 : 280);
+      wm.classList.remove("is-in");
+      setTimeout(() => wm.close(), reducedMotion ? 0 : 240);
     };
 
-    dm.addEventListener("cancel", (e) => { e.preventDefault(); closeModal(); });
-    dm.addEventListener("click", (e) => { if (e.target === dm) closeModal(); });
-    dmClose.addEventListener("click", closeModal);
-    dm.addEventListener("close", () => {
+    wm.addEventListener("cancel", (e) => { e.preventDefault(); closeModal(); });
+    wm.addEventListener("click", (e) => { if (e.target === wm) closeModal(); });
+    wmCloseBtns.forEach((b) => b.addEventListener("click", closeModal));
+    if (wmContactBtn) {
+      wmContactBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeModal();
+        const contactEl = document.getElementById("contact");
+        if (contactEl) {
+          setTimeout(() => contactEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }), reducedMotion ? 0 : 260);
+        }
+      });
+    }
+    wm.addEventListener("close", () => {
       root.classList.remove("modal-open");
       closeLightbox();
-      gallery.textContent = "";
+      wmGallery.textContent = "";
+      wmDetails.textContent = "";
+      activeCard = null;
       closing = false;
+    });
+
+    document.addEventListener("langchange", () => {
+      if (wm.open && activeCard) populateModal(activeCard);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -584,8 +583,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
     });
 
-    document.querySelectorAll(".work").forEach((card, i) => {
-      card.addEventListener("click", () => openModal(card, i + 1));
+    document.querySelectorAll("#worksGrid .u-card").forEach((card) => {
+      card.addEventListener("click", () => openModal(card));
     });
   }
 

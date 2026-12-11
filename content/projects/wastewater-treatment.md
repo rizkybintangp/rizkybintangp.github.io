@@ -12,6 +12,7 @@ summary_en = "A study of wastewater treatment planning and environmental enginee
 role = "Technical Analysis"
 tools = ["Microsoft Excel", "Technical Calculation", "Engineering Documentation"]
 scope = ["Wastewater Characterization", "IPAL Planning", "Design Evaluation"]
+image = "images/projects/wastewater-treatment.jpg"
 +++
 
 <div data-l="id">

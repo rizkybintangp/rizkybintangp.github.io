@@ -27,8 +27,7 @@ scope = [
   "Project Presentation"
 ]
 
-# Tambahkan gambar setelah file tersedia di static/images/projects/
-# image = "images/projects/masterplanning.jpg"
+image = "images/projects/masterplanning.jpg"
 +++
 
 <div data-l="id">

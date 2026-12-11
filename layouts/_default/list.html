@@ -1,0 +1,72 @@
+{{ define "main" }}
+<main id="main" class="container detail">
+
+  <header class="detail-header reveal">
+    <a class="btn btn-glass btn-sm glass" href="{{ "/" | relURL }}#portfolio">
+      {{ partial "icon.html" "chevron-left" }} {{ partial "t.html" (dict "id" `Beranda` "en" `Home`) }}
+    </a>
+
+    <p class="pill pill-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      {{ partial "t.html" (dict "id" `Arsip Portofolio` "en" `Portfolio Archive`) }}
+    </p>
+
+    <h1>
+      {{ if eq .Kind "section" }}
+        {{ partial "t.html" (dict "id" `Proyek pilihan` "en" `Selected projects`) }}
+      {{ else }}
+        {{ .Title }}
+      {{ end }}
+    </h1>
+
+    <p class="lead">
+      {{ partial "t.html" (dict "id" `Pilihan bidang pekerjaan, studi teknis, dan pengembangan infrastruktur.` "en" `Selected fields of work, technical studies, and infrastructure development.`) }}
+    </p>
+  </header>
+
+  {{ $pages := sort .Pages "Weight" "asc" }}
+  {{ $tones := slice "blue" "teal" "lilac" "amber" }}
+  {{ if $pages }}
+    <div class="list-grid">
+      {{ range $index, $project := $pages }}
+        {{ $tone := index $tones (mod $index 4) }}
+        {{ $picon := $project.Params.icon | default "layers" }}
+        <a href="{{ $project.RelPermalink }}" class="project-card glass reveal" data-tilt data-tilt-max="3.5">
+          <div class="project-art tone-{{ $tone }}">
+            {{ with $project.Params.image }}
+              <img src="{{ . | relURL }}" alt="{{ $project.Title }}" loading="lazy" decoding="async">
+            {{ else }}
+              <span class="art-orb" aria-hidden="true"></span>
+              {{ partial "motion-art.html" (printf "proj-%s" $picon) }}
+              <span class="art-icon" aria-hidden="true">
+                {{ partial "icon.html" $picon }}
+              </span>
+            {{ end }}
+            {{ with $project.Params.category }}
+              <span class="pill pill-art">{{ . | lower | title }}</span>
+            {{ end }}
+            {{ with $project.Params.year }}
+              <span class="pill pill-year">{{ . }}</span>
+            {{ end }}
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>{{ $project.Title }}</h3>
+              <p>{{ partial "t.html" (dict "id" ($project.Params.summary | default $project.Summary) "en" ($project.Params.summary_en | default ($project.Params.summary | default $project.Summary))) }}</p>
+            </div>
+            <span class="go" aria-hidden="true">{{ partial "icon.html" "arrow-up-right" }}</span>
+          </div>
+        </a>
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="empty-state glass reveal">
+      <p>{{ partial "t.html" (dict "id" `Belum ada item pada halaman ini.` "en" `No items found on this page yet.`) }}</p>
+      <a class="btn btn-primary btn-shine magnetic" href="{{ "/" | relURL }}">
+        {{ partial "t.html" (dict "id" `Kembali ke beranda` "en" `Back to home`) }} {{ partial "icon.html" "arrow-right" }}
+      </a>
+    </div>
+  {{ end }}
+
+</main>
+{{ end }}

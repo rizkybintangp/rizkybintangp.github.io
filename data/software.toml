@@ -1,69 +1,77 @@
 # ============================================================
-#  SOFTWARE YANG DIKUASAI  (bagian "Software proficiency")
+#  SOFTWARE YANG DIKUASAI  (bagian "Tools & Software")
 # ------------------------------------------------------------
 #  HAPUS blok yang tidak kamu kuasai, TAMBAH yang kamu pakai.
-#
-#  Dua jenis tampilan:
-#   a) Logo gambar :  logo = "images/software/figma.svg"
-#   b) Lencana huruf: kosongkan logo, isi abbr (1-2 huruf), bg (warna latar), fg (warna huruf)
+#  tag  : label singkat kategori (mis. CAD, 3D, RT, DATA, POST)
 # ============================================================
 
 [[tools]]
 name = "AutoCAD"
+tag = "CAD"
 logo = "images/software/autocad.svg"
 
 [[tools]]
 name = "SketchUp"
+tag = "3D"
 logo = "images/software/sketchup.svg"
 
 [[tools]]
 name = "Lumion"
+tag = "RENDER"
 abbr = "Lu"
 bg = "#0b2540"
 fg = "#4cc3f0"
 
 [[tools]]
 name = "Microsoft Excel"
+tag = "DATA"
 abbr = "X"
 bg = "#217346"
 fg = "#ffffff"
 
 [[tools]]
 name = "PowerPoint"
+tag = "DECK"
 abbr = "P"
 bg = "#D24726"
 fg = "#ffffff"
 
 [[tools]]
 name = "Microsoft Word"
+tag = "DOC"
 abbr = "W"
 bg = "#2B579A"
 fg = "#ffffff"
 
 [[tools]]
 name = "Photoshop"
+tag = "POST"
 abbr = "Ps"
 bg = "#001E36"
 fg = "#31A8FF"
 
 [[tools]]
 name = "Illustrator"
+tag = "VECTOR"
 abbr = "Ai"
 bg = "#330000"
 fg = "#FF9A00"
 
 [[tools]]
 name = "InDesign"
+tag = "LAYOUT"
 abbr = "Id"
 bg = "#49021F"
 fg = "#FF3366"
 
 [[tools]]
 name = "Figma"
+tag = "UI / UX"
 logo = "images/software/figma.svg"
 
 [[tools]]
 name = "CorelDRAW"
+tag = "VECTOR"
 abbr = "Cd"
 bg = "#1c7c3c"
 fg = "#ffffff"

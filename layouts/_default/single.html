@@ -20,7 +20,9 @@
 
     <div class="detail-meta">
       {{ with .Params.year }}<span class="chip glass">{{ . }}</span>{{ end }}
-      {{ with .Params.status }}<span class="chip glass">{{ . }}</span>{{ end }}
+      {{ with .Params.status }}
+        <span class="chip glass">{{ partial "t.html" (dict "id" . "en" ($.Params.status_en | default .)) }}</span>
+      {{ end }}
     </div>
 
   </header>
@@ -42,7 +44,10 @@
       <h2>{{ partial "t.html" (dict "id" `Informasi proyek` "en" `Project information`) }}</h2>
 
       {{ with .Params.role }}
-        <div><small>{{ partial "t.html" (dict "id" `Peran` "en" `Role`) }}</small><p>{{ . }}</p></div>
+        <div>
+          <small>{{ partial "t.html" (dict "id" `Peran` "en" `Role`) }}</small>
+          <p>{{ partial "t.html" (dict "id" . "en" ($.Params.role_en | default .)) }}</p>
+        </div>
       {{ end }}
 
       {{ with .Params.year }}
@@ -50,13 +55,17 @@
       {{ end }}
 
       {{ with .Params.tools }}
-        <div><small>{{ partial "t.html" (dict "id" `Tools &amp; metode` "en" `Tools &amp; methods`) }}</small><p>{{ delimit . ", " }}</p></div>
+        <div>
+          <small>{{ partial "t.html" (dict "id" `Tools &amp; metode` "en" `Tools &amp; methods`) }}</small>
+          <p>{{ partial "t.html" (dict "id" (delimit . ", ") "en" (delimit ($.Params.tools_en | default .) ", ")) }}</p>
+        </div>
       {{ end }}
 
       {{ with .Params.scope }}
         <div>
           <small>{{ partial "t.html" (dict "id" `Ruang lingkup` "en" `Scope`) }}</small>
-          <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+          <ul data-l="id">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+          <ul data-l="en">{{ range ($.Params.scope_en | default .) }}<li>{{ . }}</li>{{ end }}</ul>
         </div>
       {{ end }}
 
@@ -98,11 +107,40 @@
   </section>
   {{ end }}{{ end }}{{ end }}
 
+  {{ $projects := sort (where site.RegularPages "Section" "projects") "Weight" "asc" }}
+  {{ $total := len $projects }}
+  {{ if gt $total 1 }}
+    {{ $curIdx := -1 }}
+    {{ range $i, $p := $projects }}
+      {{ if eq $p.RelPermalink $.RelPermalink }}
+        {{ $curIdx = $i }}
+      {{ end }}
+    {{ end }}
+    {{ if ge $curIdx 0 }}
+      {{ $prevIdx := mod (add (sub $curIdx 1) $total) $total }}
+      {{ $nextIdx := mod (add $curIdx 1) $total }}
+      {{ $prev := index $projects $prevIdx }}
+      {{ $next := index $projects $nextIdx }}
+      <nav class="proj-nav reveal" aria-label="Navigasi proyek / Project navigation">
+        <a class="proj-nav-card glass" href="{{ $prev.RelPermalink }}" data-tilt data-tilt-max="3">
+          <span class="proj-nav-label">{{ partial "icon.html" "chevron-left" }} {{ partial "t.html" (dict "id" `Sebelumnya` "en" `Previous`) }}</span>
+          <strong>{{ $prev.Title }}</strong>
+          <small>{{ $prev.Params.category | lower | title }}</small>
+        </a>
+        <a class="proj-nav-card proj-nav-next glass" href="{{ $next.RelPermalink }}" data-tilt data-tilt-max="3">
+          <span class="proj-nav-label">{{ partial "t.html" (dict "id" `Berikutnya` "en" `Next`) }} {{ partial "icon.html" "chevron-right" }}</span>
+          <strong>{{ $next.Title }}</strong>
+          <small>{{ $next.Params.category | lower | title }}</small>
+        </a>
+      </nav>
+    {{ end }}
+  {{ end }}
+
   <section class="detail-cta glass reveal">
     <h2>{{ partial "t.html" (dict "id" `Tertarik dengan pekerjaan serupa?` "en" `Interested in similar work?`) }}</h2>
     <p>{{ partial "t.html" (dict "id" `Mari berdiskusi mengenai kebutuhan proyek, kolaborasi, atau dukungan teknis.` "en" `Let’s discuss your project needs, collaboration, or technical support.`) }}</p>
     <div class="actions">
-      <a class="btn btn-primary btn-shine magnetic" href="mailto:{{ .Site.Params.email }}">
+      <a class="btn btn-primary btn-shine magnetic" href="{{ "/" | relURL }}#contact">
         {{ partial "icon.html" "mail" }} {{ partial "t.html" (dict "id" `Diskusikan proyek` "en" `Discuss a project`) }}
       </a>
       <a class="btn btn-glass glass" href="{{ "/" | relURL }}#portfolio">

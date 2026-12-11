@@ -1,0 +1,19 @@
+{{ define "main" }}
+<main id="main" class="container error-page">
+  <section class="error-card glass reveal">
+    <span class="eyebrow">404 · Not Found</span>
+    <h1>{{ partial "t.html" (dict "id" `Halaman tidak ditemukan.` "en" `Page not found.`) }}</h1>
+    <p class="lead">
+      {{ partial "t.html" (dict "id" `Tautan yang Anda buka mungkin telah dipindahkan atau sudah tidak tersedia.` "en" `The link you followed may have moved or is no longer available.`) }}
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary btn-shine magnetic" href="{{ "/" | relURL }}">
+        {{ partial "t.html" (dict "id" `Kembali ke beranda` "en" `Back to home`) }} {{ partial "icon.html" "arrow-right" }}
+      </a>
+      <a class="btn btn-glass glass magnetic" href="{{ "/" | relURL }}#portfolio">
+        {{ partial "t.html" (dict "id" `Lihat portofolio` "en" `View portfolio`) }}
+      </a>
+    </div>
+  </section>
+</main>
+{{ end }}

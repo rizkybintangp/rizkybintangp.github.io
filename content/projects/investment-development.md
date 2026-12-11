@@ -26,6 +26,7 @@ scope = [
   "Investment Documentation",
   "Project Presentation"
 ]
+image = "images/projects/investment-development.jpg"
 +++
 
 <div data-l="id">

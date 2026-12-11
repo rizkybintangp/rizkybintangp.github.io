@@ -12,6 +12,7 @@ summary_en = "Technical analysis, feasibility studies, and supporting documentat
 role = "Technical Development"
 tools = ["Microsoft Excel", "PowerPoint", "Engineering Analysis"]
 scope = ["Technical Assessment", "Data Analysis", "Project Documentation"]
+image = "images/projects/technical-analysis.jpg"
 +++
 
 <div data-l="id">

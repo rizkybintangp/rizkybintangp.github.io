@@ -10,57 +10,63 @@
 #   2. Isi daftar images, pisahkan dengan koma:
 #        images = ["images/design/brand-01.jpg", "images/design/brand-02.jpg"]
 #   3. (Opsional) image = sampul kartu. Kalau kosong, kartu tampil
-#      abu-abu berikon, dan pop-up tetap menampilkan daftar images.
+#      dengan pola grid dan ikon, dan pop-up tetap menampilkan daftar images.
+#   4. (Opsional) title_en & category_en untuk terjemahan Inggris.
 #
-#  ratio : bentuk kartu. "4/5" (tegak), "1/1" (kotak), "16/10" (lebar)
 #  icon  : ikon di kartu & pop-up (pen, layers, cube, grid)
 #  Untuk karya/kartu baru: salin satu blok [[works]] di bawahnya.
 # ============================================================
 
 [[works]]
 title = "Brand Identity"
+title_en = "Brand Identity"
 category = "Branding"
+category_en = "Branding"
 image = ""
 images = []
-ratio = "4/5"
 icon = "pen"
 
 [[works]]
 title = "Infografis Teknis"
+title_en = "Technical Infographics"
 category = "Infografis"
+category_en = "Infographics"
 image = ""
 images = []
-ratio = "16/10"
 icon = "layers"
 
 [[works]]
 title = "Poster Kegiatan"
+title_en = "Event Posters"
 category = "Poster"
+category_en = "Poster"
 image = ""
 images = []
-ratio = "1/1"
 icon = "grid"
 
 [[works]]
 title = "Desain Presentasi"
+title_en = "Presentation Design"
 category = "Presentasi"
+category_en = "Presentation"
 image = ""
 images = []
-ratio = "16/10"
 icon = "cube"
 
 [[works]]
 title = "Konten Media Sosial"
+title_en = "Social Media Content"
 category = "Social Media"
+category_en = "Social Media"
 image = ""
 images = []
-ratio = "4/5"
 icon = "pen"
 
 [[works]]
 title = "Layout Dokumen"
+title_en = "Document Layout"
 category = "Layout"
+category_en = "Layout"
 image = ""
 images = ["images/design/brand-01.jpg", "images/design/brand-02.jpg", "images/design/brand-03.jpg"]
-ratio = "1/1"
 icon = "layers"
