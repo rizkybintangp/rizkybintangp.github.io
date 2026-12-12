@@ -293,7 +293,7 @@
         </div>
 
         <ul class="exp-summary-list">
-          {{ $expKeys := slice "masterplanning" "wastewater-treatment" "technical-analysis" "investment-development" }}
+          {{ $expKeys := slice "masterplanning" "wastewater-treatment" "technical-analysis" "investment-development" "pengembangan-rumah" }}
           {{ $shown := 0 }}
           {{ with hugo.Data.experiences }}
             {{ $expData := . }}
@@ -383,9 +383,6 @@
       <div class="actions">
         <a class="btn btn-primary magnetic" href="mailto:{{ .Site.Params.email }}">
           {{ partial "icon.html" "mail" }} Email
-        </a>
-        <a class="btn btn-surface" href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener">
-          {{ partial "icon.html" "linkedin" }} LinkedIn
         </a>
         <a class="btn btn-surface" href="{{ .Site.Params.whatsapp }}" target="_blank" rel="noopener">
           {{ partial "icon.html" "chat" }} WhatsApp

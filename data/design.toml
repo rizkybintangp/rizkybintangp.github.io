@@ -22,8 +22,14 @@ title = "Brand Identity"
 title_en = "Brand Identity"
 category = "Branding"
 category_en = "Branding"
-image = ""
-images = []
+image = "images/design/bi-wa-architecture.jpg"
+images = [
+  "images/design/bi-wa-architecture.jpg",
+  "images/design/bi-pawon-steak.jpg",
+  "images/design/bi-jogja-meat.jpg",
+  "images/design/bi-aghna.jpg",
+  "images/design/bi-techno-yasa.jpg"
+]
 icon = "pen"
 
 [[works]]
@@ -31,36 +37,12 @@ title = "Infografis Teknis"
 title_en = "Technical Infographics"
 category = "Infografis"
 category_en = "Infographics"
-image = ""
-images = []
+image = "images/design/infografis-ipm-tangerang.jpg"
+images = [
+  "images/design/infografis-ipm-tangerang.jpg",
+  "images/design/infografis-pdrb-tangerang.jpg"
+]
 icon = "layers"
-
-[[works]]
-title = "Poster Kegiatan"
-title_en = "Event Posters"
-category = "Poster"
-category_en = "Poster"
-image = ""
-images = []
-icon = "grid"
-
-[[works]]
-title = "Desain Presentasi"
-title_en = "Presentation Design"
-category = "Presentasi"
-category_en = "Presentation"
-image = ""
-images = []
-icon = "cube"
-
-[[works]]
-title = "Konten Media Sosial"
-title_en = "Social Media Content"
-category = "Social Media"
-category_en = "Social Media"
-image = ""
-images = []
-icon = "pen"
 
 [[works]]
 title = "Layout Dokumen"
@@ -70,3 +52,17 @@ category_en = "Layout"
 image = ""
 images = ["images/design/brand-01.jpg", "images/design/brand-02.jpg", "images/design/brand-03.jpg"]
 icon = "layers"
+
+[[works]]
+title = "Aplikasi"
+title_en = "Applications"
+category = "UI/UX & App"
+category_en = "UI/UX & App"
+image = "images/design/app-lpse-neural.jpg"
+images = [
+  "images/design/app-lpse-neural.jpg",
+  "images/design/app-dashboard-crm.jpg",
+  "images/design/app-cover-print-studio.png",
+  "images/design/app-database-tenaga-ahli.png"
+]
+icon = "cube"

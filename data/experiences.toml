@@ -109,3 +109,16 @@ role = "Technical Support"
 description = "Ganti teks ini dengan uraian singkat pekerjaanmu: apa yang dikerjakan, tanggung jawabmu, dan hasil yang dicapai."
 description_en = "Replace this text with a short description of your work: what you did, your responsibilities, and the results achieved."
 tags = ["Lingkungan", "Dokumentasi"]
+
+[pengembangan-rumah]
+
+[[pengembangan-rumah.items]]
+title = "Perencanaan & Desain Rumah Tinggal"
+title_en = "Residential House Planning & Design"
+org = "Proyek Hunian / Klien"
+org_en = "Residential Project / Client"
+period = "2024 – 2025"
+role = "Residential Designer"
+description = "Ganti teks ini dengan uraian singkat pekerjaanmu: konsep desain rumah, tata ruang, visualisasi 3D, dan hasil yang dicapai."
+description_en = "Replace this text with a short description of your work: house design concept, spatial layout, 3D visualization, and results achieved."
+tags = ["AutoCAD", "SketchUp", "Lumion"]
