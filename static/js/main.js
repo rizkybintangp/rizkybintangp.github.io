@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* 1. Pilihan bahasa ID / EN */
   const langBtns = document.querySelectorAll(".lang-switch [data-lang]");
-  const getLang = () => (root.lang === "en" ? "en" : "id");
+  const getLang = () => (root.lang === "id" ? "id" : "en");
   const syncLang = () => {
     const cur = getLang();
     langBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === cur)));

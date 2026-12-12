@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f3f5" id="metaThemeColor">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e1116" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
 
   {{ $title := cond .IsHome .Site.Title (printf "%s · %s" .Title .Site.Title) }}
   {{ $desc := .Description | default .Site.Params.description }}
@@ -63,13 +63,15 @@
     document.documentElement.classList.add("js");
     try {
       var savedTheme = localStorage.getItem("rb-theme");
-      if (savedTheme === "dark") {
-        document.documentElement.dataset.theme = "dark";
+      if (savedTheme === "light") {
+        delete document.documentElement.dataset.theme;
         var mt = document.getElementById("metaThemeColor");
-        if (mt) mt.setAttribute("content", "#0e1116");
+        if (mt) mt.setAttribute("content", "#f2f3f5");
+      } else {
+        document.documentElement.dataset.theme = "dark";
       }
       var lang = localStorage.getItem("rb-lang");
-      if (lang === "en" || lang === "id") document.documentElement.lang = lang;
+      if (lang === "id" || lang === "en") document.documentElement.lang = lang;
     } catch (e) {}
   </script>
 </head>
@@ -102,10 +104,10 @@
       <a href="{{ .Site.Home.RelPermalink }}#specs">{{ partial "icon.html" "layers" }}<span>{{ partial "t.html" (dict "id" `Profil &amp; Keahlian` "en" `Profile &amp; Specs`) }}</span></a>
       <a href="{{ .Site.Home.RelPermalink }}#contact">{{ partial "icon.html" "mail" }}<span>{{ partial "t.html" (dict "id" `Kontak` "en" `Contact`) }}</span></a>
       <div class="lang-switch" role="group" aria-label="Bahasa / Language">
-        <button type="button" data-lang="id" aria-pressed="true">ID</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode terang/gelap" aria-pressed="false">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="true">
         <span class="theme-icon theme-icon-moon" aria-hidden="true">{{ partial "icon.html" "moon" }}</span>
         <span class="theme-icon theme-icon-sun" aria-hidden="true">{{ partial "icon.html" "sun" }}</span>
       </button>
