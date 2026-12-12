@@ -117,7 +117,7 @@
         {{ with hugo.Data.experiences }}{{ with index . $slug }}{{ with .items }}{{ $expItems = . }}{{ end }}{{ end }}{{ end }}
 
         <button type="button"
-                class="u-card {{ if eq $cardNum 1 }}u-card-feature{{ end }} {{ if not $hasImg }}u-card-noimg{{ end }} reveal"
+                class="u-card {{ if not $hasImg }}u-card-noimg{{ end }} reveal"
                 data-kind="engineering"
                 data-index="{{ $numStr }}"
                 data-title="{{ $project.Title }}"

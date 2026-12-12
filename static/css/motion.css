@@ -850,9 +850,9 @@ html:not([lang="en"]) [data-l="en"] { display: none !important; }
   box-shadow: 0 2px 6px rgba(18, 20, 23, .12);
 }
 
-/* Full-Bleed Works Grid (2-col + Featured Full-Width First Card) */
+/* Full-Bleed Works Grid (3 columns x 3 rows = 9 uniform cards) */
 .unified-works {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
 }
 .u-card {
   position: relative; display: block; width: 100%; min-width: 0; padding: 0;
@@ -862,14 +862,12 @@ html:not([lang="en"]) [data-l="en"] { display: none !important; }
   box-shadow: 0 2px 6px rgba(18, 20, 23, .03), 0 16px 36px -22px rgba(18, 20, 23, .14);
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
-.u-card-feature { grid-column: 1 / -1; }
 .u-card.is-filtered-out { display: none; }
 
 .u-media {
   position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
   background: #e6e8ec;
 }
-.u-card-feature .u-media { aspect-ratio: 21 / 10; min-height: 360px; }
 
 .u-img {
   width: 100%; height: 100%; object-fit: cover; display: block;
@@ -893,8 +891,8 @@ html:not([lang="en"]) [data-l="en"] { display: none !important; }
 
 .u-overlay {
   position: absolute; inset: auto 0 0 0; z-index: 3;
-  padding: 64px 24px 22px;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  padding: 48px 18px 18px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
   background: linear-gradient(to top, rgba(14, 17, 22, .82) 0%, rgba(14, 17, 22, .42) 55%, transparent 100%);
   color: #fff;
   opacity: 0; transition: opacity .35s var(--ease);
@@ -905,7 +903,7 @@ html:not([lang="en"]) [data-l="en"] { display: none !important; }
   font: 500 var(--fs-xs)/1.3 var(--font); color: rgba(255, 255, 255, .78);
 }
 .u-overlay-text strong {
-  font: 650 clamp(1.125rem, 1rem + .6vw, 1.5rem)/1.2 var(--font);
+  font: 650 clamp(1.02rem, .95rem + .35vw, 1.25rem)/1.25 var(--font);
   letter-spacing: -.02em; color: #fff;
 }
 .u-overlay-go {
@@ -1177,7 +1175,7 @@ html[data-theme="dark"] .wm-info-box {
 html[data-theme="dark"] .wm-foot { background: #12161d; border-top-color: rgba(255, 255, 255, .08); }
 
 @media (max-width: 960px) {
-  .u-card-feature .u-media { aspect-ratio: 16 / 10; min-height: 0; }
+  .unified-works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .specs-grid { grid-template-columns: 1fr; }
 }
 

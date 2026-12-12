@@ -343,15 +343,10 @@ document.addEventListener("DOMContentLoaded", () => {
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", String(active));
         });
-        let firstVisible = true;
         cards.forEach((card) => {
           const match = target === "all" || card.dataset.kind === target;
           card.classList.toggle("is-filtered-out", !match);
-          card.classList.toggle("u-card-feature", match && firstVisible);
-          if (match) {
-            firstVisible = false;
-            card.classList.add("is-visible");
-          }
+          if (match) card.classList.add("is-visible");
         });
       });
     });
